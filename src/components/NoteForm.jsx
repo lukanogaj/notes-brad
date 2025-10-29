@@ -4,42 +4,19 @@ import SelectInput from '../inputs/SelectIInput';
 import TextAreaInput from '../inputs/TextAreaInput';
 import './NoteForm.css';
 const NoteForm = ({ notes, setNotes }) => {
-	const [formData, setFormData] = useState({
-		title: '',
-		category: 'Work',
-		priority: 'Medium',
-		description: '',
+	const [tasks, setTasks] = useState(() => {
+		const tasks = JSON.parse(localStorage.getItem('tasks'));
+		return tasks || [];
 	});
+
 	const [isFormVisible, setIsFormVisible] = useState(false);
 	const handleChange = (e) => {
-		setFormData({
-			...formData,
-			[e.target.name]: e.target.value,
-		});
+		setFormData(e.target.value);
 	};
-	const handleSubmit = (e) => {
-		e.preventDefault();
-		console.log('Form Submitted:', formData);
-		// validation if don't have title and description wont submit === code below
-		if (!formData.title || !formData.description) return;
-		// Create note object and spread across formData
-		const newNote = {
-			id: Date.now(),
-			...formData,
-		};
-		// Add notes to state
-		setNotes([newNote, ...notes]);
-		// Reset the form data
-		setFormData({
-			title: '',
-			category: 'Work',
-			priority: 'Medium',
-			description: '',
-		});
-	};
+
 	return (
 		<>
-			{/* Toogle button */}
+			{/* Toggle button */}
 			<button
 				onClick={() => setIsFormVisible(!isFormVisible)}
 				className='toggle-button'>
